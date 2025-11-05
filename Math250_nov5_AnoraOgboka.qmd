@@ -77,3 +77,8 @@ addmargins(T_peng)
 ## Problem 4 
 Going to move my project into github 
 
+library(usethis)
+
+use_github()
+
+use_readme_md()
