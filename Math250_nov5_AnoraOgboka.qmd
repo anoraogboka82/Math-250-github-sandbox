@@ -1,0 +1,79 @@
+---
+title: "math250_nov5_anoraogboka"
+author: "Anora Ogboka"
+format: html
+editor: visual
+---
+
+## Problem 1 — Is the average price $\mu = 110$?
+
+**Question.** Does the data provide evidence against the company’s claim that the average price of their own seats is \$110?
+
+**Hypotheses (two-sided):**
+
+- $H_0: \mu = 110$
+- $H_1: \mu \neq 110$
+```{r}
+
+warning = FALSE
+message = FALSE
+
+library(ISLR2)
+mean(Carseats$Price)
+
+```
+next finding the Standard deeviation
+```{r}
+sd(Carseats$Price)
+```
+statistical test:
+```{r}
+n <- length(Carseats$Price)
+t.test(Carseats$Price, mu= 110)
+```
+My plot:
+
+```{r}
+plot.new()
+hist(Carseats$Price,
+     breaks = 20,
+     main = "carseats Prices",
+     xlab = "Price")
+abline(v = 110, lwd = 2, col = "red")
+```
+# Conclusion
+The sample shows that the average price in stores is not exactly $110. The difference is large enough that it is probably not just due to random variation, so the data suggests the company’s claim is not accurate.
+
+
+
+## Problem 2 
+```{r}
+x <- Carseats$CompPrice
+n <- length(x)
+xbar <- mean(x)
+s <- sd(x)
+t_crit <- qt(0.95, df = n - 1)
+ME <- t_crit * s/ sqrt(n)
+c(xbar - ME, xbar + ME)
+
+list(n = n, sample_mean = xbar, margin_of_error_90 = ME,  CI_90 = round(c(xbar - ME, xbar + ME), 2))
+```
+
+the sample mean competitor price is $124.98 with a 90% margin of error of $1.26.
+So the 90% confidence interval is ($123.71, $126.24).
+We are 90% confident that the true average competitor price lies in this range.
+
+## Problem 3 
+```{r}
+
+# 2-way table: rows = species, columns = island
+T_peng <- table(penguins$species, penguins$island)
+T_peng      
+
+# Adding marginal totals (row + column totals + grand total)
+addmargins(T_peng)
+
+```
+## Problem 4 
+Going to move my project into github 
+
